@@ -1,0 +1,160 @@
+:root {
+    --njr-green: #32cd32;
+    --glass-bg: rgba(0, 0, 0, 0.7);
+    --font-main: 'Montserrat', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    color: white;
+    background-color: #000;
+}
+
+/* --- VIDEO BACKGROUND --- */
+.video-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.video-background video {
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.9));
+}
+
+/* --- CONTEÚDO --- */
+.content-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.profile-header {
+    margin-bottom: 40px;
+    animation: fadeIn 1s ease-out;
+}
+
+.avatar-container {
+    display: inline-block;
+    position: relative;
+    padding: 5px;
+    background: linear-gradient(45deg, var(--njr-green), #fff);
+    border-radius: 50%;
+    margin-bottom: 15px;
+}
+
+.profile-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: block;
+    object-fit: cover;
+    border: 3px solid #000;
+}
+
+.verified {
+    color: #1DA1F2;
+    font-size: 0.5em;
+    vertical-align: middle;
+    background-image:url('imagens\ do\ projeto/.verified') ;
+}
+
+/* --- LINKS --- */
+.links-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 60px;
+}
+
+.link-card {
+    background: var(--glass-bg);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 15px;
+    border-radius: 50px;
+    text-decoration: none;
+    color: white;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.link-card:hover {
+    background: var(--njr-green);
+    color: black;
+    transform: scale(1.02);
+}
+
+/* --- ESTATÍSTICAS --- */
+.stats-section {
+    background: var(--glass-bg);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+th {
+    color: #888;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+}
+
+/* --- ANIMAÇÃO --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 0; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+    .section-title { font-size: 1.8rem; }
+    th, td { padding: 10px; font-size: 0.75rem; }
+}
